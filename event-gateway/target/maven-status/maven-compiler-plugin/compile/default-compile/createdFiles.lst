@@ -1,0 +1,9 @@
+com/ledger/gateway/domain/EventRecord.class
+com/ledger/gateway/dto/EventRequest.class
+com/ledger/gateway/GatewayApplication.class
+com/ledger/gateway/client/AccountServiceClient.class
+com/ledger/gateway/controller/GatewayController$ErrorResponse.class
+com/ledger/gateway/controller/GatewayController.class
+com/ledger/gateway/domain/EventRecord$MetadataConverter.class
+com/ledger/gateway/controller/GatewayController$HealthStatus.class
+com/ledger/gateway/repository/EventRepository.class

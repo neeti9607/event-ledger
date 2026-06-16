@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  account-service:
+    build:
+      context: ./account-service
+      dockerfile: Dockerfile
+    container_name: account-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:accountdb;DB_CLOSE_DELAY=-1
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  event-gateway:
+    build:
+      context: ./event-gateway
+      dockerfile: Dockerfile
+    container_name: event-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_PORT=8080
+      - ACCOUNT_SERVICE_URL=http://account-service:8081
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:gatewaydb;DB_CLOSE_DELAY=-1
+    depends_on:
+      account-service:
+        condition: service_healthy
